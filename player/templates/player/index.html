@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Music Player</title>
+    <link rel="stylesheet" href="{% static 'player/style.css' %}">
+</head>
+<body>
+
+    <h1> Mood Music Player</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="feeling" placeholder="How are you feeling today?" required>
+        <br><br>
+        <button type="submit">Play Song </button>
+    </form>
+
+    {% if mood %}
+        <h2>Your Mood: {{ mood }}</h2>
+
+        <audio controls autoplay>
+            <source src="{% static song %}" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+    {% endif %}
+
+</body>
+</html>
